@@ -1,0 +1,38 @@
+:root{--itvc-lime:#b9ce50;--itvc-deep:#27312b;--itvc-line:#dce7ba;--itvc-ink:#24302b}
+body:not(.authenticated) .atlas{visibility:hidden}
+.topbar{border-bottom:3px solid var(--itvc-lime)}
+.itvc-header-logo{width:43px;height:43px;object-fit:contain;flex:none}
+.brand b{font-size:14px;color:var(--itvc-ink)}
+.brand small{color:#6b786a}
+.account-tools{display:flex;align-items:center;gap:9px;font-size:12px;color:#526153}
+.account-tools button{border:1px solid #cfdbb6;background:#f7faeb;border-radius:7px;padding:7px 10px;color:#354630;font-weight:700}
+.upload,.export,.segmented button.active{background:var(--itvc-deep);color:white}
+.upload:hover,.export:hover{background:#475b33}
+.kpi.accent{background:#2b382b;border-color:#2b382b}
+.overline,.station-card .station-go,.group-head button,.back-button{color:#708b2d}
+.bar-fill{background:linear-gradient(90deg,#bfd45b,#829c37)}
+.chart .bar{fill:#9db741}.chart .bar:hover{fill:#6e8730}
+.chart .trend{stroke:#77933a}.chart .area{fill:#edf4cf}.chart .point{fill:#77933a}
+.class-bar i{background:#a8bf52}.badge{background:#eff5d9;color:#5d7628}
+.login-screen{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;background:#e6ecdf}
+#welcome-map{position:absolute;inset:-24px;opacity:.9;pointer-events:none}
+#welcome-map .leaflet-tile-pane{filter:grayscale(100%) blur(2px) contrast(1.15)}
+.welcome-shade{position:absolute;inset:0;background:linear-gradient(120deg,#edf4d78c,#f4f7ed50 48%,#d2dfb780),radial-gradient(circle at 50% 50%,#fff 0%,#ffffff20 55%,#86997630 100%)}
+.welcome-points{position:absolute;inset:0;z-index:1;pointer-events:none}.welcome-points span{position:absolute;width:13px;height:13px;border:3px solid #fff;border-radius:50%;background:#a7c43d;box-shadow:0 0 0 3px #667f30aa,0 0 18px #97bd3a8c;opacity:.85}
+.login-card{position:relative;z-index:2;width:min(93vw,450px);padding:29px 36px 34px;background:#fffffff0;border:1px solid #e0e8cd;border-top:6px solid var(--itvc-lime);box-shadow:0 24px 80px #27362342;border-radius:17px;backdrop-filter:blur(15px);text-align:center}
+.login-card>img{width:96px;height:96px;object-fit:contain;margin:0 auto 7px}
+.login-copy span{display:block;color:#779233;font-size:11px;font-weight:850;letter-spacing:.18em}
+.login-copy h1{font-size:26px;line-height:1.13;color:#253228;letter-spacing:-.045em;margin:10px auto 6px;max-width:340px}
+.login-copy p{font-size:12px;color:#677266;margin:0 0 25px}
+.login-card form{text-align:left}.login-card label,.users-card label{display:block;color:#405045;font-size:12px;font-weight:750;margin:12px 0}
+.login-card input,.users-card input:not([type=checkbox]){display:block;width:100%;padding:12px 13px;margin-top:6px;border:1px solid #cdd9c4;border-radius:9px;background:#fff;color:#24302b;font:inherit;outline:none}
+.login-card input:focus,.users-card input:focus{border-color:#8ca943;box-shadow:0 0 0 3px #dceab7}
+.login-card form button,.users-card form>button{width:100%;margin-top:14px;padding:12px;border:0;border-radius:9px;background:#a7c13d;color:#1b271b;font-weight:850;font-size:14px}
+#login-error{min-height:17px;color:#ab443c;font-size:12px;margin:5px 0 0}
+.users-panel{position:fixed;inset:0;z-index:1100;background:#17221a9c;display:grid;place-items:center;padding:20px}
+.users-card{position:relative;width:min(95vw,590px);max-height:90vh;overflow:auto;background:#fff;padding:28px;border-radius:14px;box-shadow:0 20px 80px #0005}
+.users-card h2{margin:5px 0}.users-card p{font-size:12px;color:#667467}.users-card #close-users{position:absolute;right:18px;top:13px;border:0;background:none;font-size:27px;color:#4f5c50}
+.users-card fieldset{border:1px solid #dce7c4;border-radius:9px;margin:9px 0;padding:10px}.users-card legend{font-weight:800;font-size:12px;color:#51643d}
+.users-card fieldset label{display:flex;align-items:center;gap:8px;font-weight:500;margin:8px 0}
+.users-card h3{font-size:14px;margin:20px 0 6px}
+@media(max-width:700px){.topbar .brand b{font-size:11px;max-width:210px;line-height:1.15}.account-tools #account-name{display:none}.login-card{padding:23px 24px 28px}}
