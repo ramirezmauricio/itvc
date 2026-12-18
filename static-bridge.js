@@ -16,7 +16,7 @@ async function secureBook(site, format) {
   const cacheKey = station + '|' + format;
   if (!secureCache.has(cacheKey)) secureCache.set(cacheKey, (async () => {
     const [{key}, response] = await Promise.all([
-      secureJSON('/api/key?station=' + encodeURIComponent(station)), fetch('./' + file)
+      secureJSON('/api/key?station=' + encodeURIComponent(station)), fetch('./' + file,{cache:'no-store'})
     ]);
     if (!response.ok) throw Error('No se pudo cargar el aforo cifrado');
     const bytes = new Uint8Array(await response.arrayBuffer());
@@ -33,7 +33,7 @@ async function secureExcel(site, format) {
   const file=site.formats?.[format]?.excel;
   if (!file) throw Error('Excel no disponible');
   const [{key},response]=await Promise.all([
-    secureJSON('/api/key?station='+encodeURIComponent(station)),fetch('./'+file)
+    secureJSON('/api/key?station='+encodeURIComponent(station)),fetch('./'+file,{cache:'no-store'})
   ]);
   if (!response.ok) throw Error('No se pudo cargar el Excel cifrado');
   const bytes=new Uint8Array(await response.arrayBuffer());
