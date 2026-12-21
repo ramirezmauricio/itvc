@@ -216,27 +216,19 @@ async function exportAll(event) {
   event.preventDefault();
   const site=(await allowedSites()).find(s => s.proyecto+'|||'+s.archivo === document.getElementById('station').value);
   if (!site) return;
+  const selected=[...document.querySelectorAll('#flows input[data-flow]:checked')].map(input=>input.dataset.flow);
+  if (!selected.length) return;
   const files=[];
   for (const format of Object.keys(site.formats)) {
     const filters={project:site.proyecto,station:site.proyecto+'|||'+site.archivo,
-      flows:[],noFlows:false,classes:[],noClasses:false,dateStart:'',dateEnd:'',granularity:'15min'};
+      flows:selected,noFlows:false,classes:[],noClasses:false,dateStart:'',dateEnd:'',granularity:'15min'};
     files.push([format.replace(/\.xlsx$/i,'')+'.csv',csvBytes(staticSnapshot(await secureBook(site,format),site,filters))]);
   }
   const blob=zipFiles(files),link=document.createElement('a');link.href=URL.createObjectURL(blob);
-  link.download='aforos-formatos-completos.zip';document.body.append(link);link.click();link.remove();
+  link.download='aforos-flujos-seleccionados.zip';document.body.append(link);link.click();link.remove();
   setTimeout(()=>URL.revokeObjectURL(link.href),1000);
 }
 document.getElementById('global-export').addEventListener('click',event => {exportAll(event).catch(error => alert(error.message));});
-document.getElementById('excel-links').addEventListener('click',event=>{
-  const link=event.target.closest('[data-excel]');if(!link)return;event.preventDefault();
-  allowedSites().then(sites=>{
-    const site=sites.find(s=>s.proyecto+'|||'+s.archivo===document.getElementById('station').value);
-    if(!site)throw Error('Estación no autorizada');
-    return secureExcel(site,link.dataset.excel);
-  }).then(bytes=>downloadBytes(bytes,link.dataset.excel,
-    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'))
-    .catch(error=>alert(error.message));
-});
 document.getElementById('export').addEventListener('click',event => {
   event.preventDefault();if (!data?.tabla?.length) return;
   downloadBytes(csvBytes(data),'aforo-'+(document.getElementById('date').value||'fecha')+'.csv','text/csv;charset=utf-8');
